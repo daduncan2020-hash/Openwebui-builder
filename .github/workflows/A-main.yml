@@ -1,16 +1,17 @@
 name: Build OpenWebUI Tar
 on:
-  workflow_dispatch:  # Manual trigger button
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: docker pull docker.io/openwebui/open-webui:v0.5.16
-- run: docker save -o openwebui.tar docker.io/openwebui/open-webui:v0.5.16    - name: Save image to tar
-        run: docker save -o openwebui.tar docker.io/openwebui/open-webui:main
+      - name: Pull image
+        run: docker pull docker.io/openwebui/open-webui:latest
+      - name: Save to tar
+        run: docker save -o openwebui.tar docker.io/openwebui/open-webui:latest
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: openwebui-tar
           path: openwebui.tar
-          retention-days: 90 
+          retention-days: 90
